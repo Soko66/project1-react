@@ -22,24 +22,24 @@ const Play_100Main = () => {
     }
 
     const apdateUser = (user) => {
-    // השחקן הבא, בלי השחקן הנוכחי עצמו
-    const next = [...users.slice(user.id), ...users.slice(0, user.id - 1)].find((x) => !x.frozen)
+        // השחקן הבא, בלי השחקן הנוכחי עצמו
+        const next = [...users.slice(user.id), ...users.slice(0, user.id - 1)].find((x) => !x.frozen)
 
-    const usersMap = users.map((u) => {
-        if (u.id === user.id) {
-            if (user.num === 100 && user.frozen === false)
-                return { ...user, frozen: true, disabled: true, win: true, place: users.filter((x) => x.win).length + 1 }
-            if (!next && !user.frozen)
-                return { ...user, disabled: false } // נשאר לבד, ממשיך לשחק
-            return user
-        }
-        if (next && u.id === next.id)
-            return { ...u, disabled: false }
-        return u
-    })
+        const usersMap = users.map((u) => {
+            if (u.id === user.id) {
+                if (user.num === 100 && user.frozen === false)
+                    return { ...user, frozen: true, disabled: true, win: true, place: users.filter((x) => x.win).length + 1 }
+                if (!next && !user.frozen)
+                    return { ...user, disabled: false } // נשאר לבד, ממשיך לשחק
+                return user
+            }
+            if (next && u.id === next.id)
+                return { ...u, disabled: false }
+            return u
+        })
 
-    setUsers(usersMap)
-}
+        setUsers(usersMap)
+    }
 
     const Staet_Game = () => {
         setGameStaet(false)
@@ -55,26 +55,27 @@ const Play_100Main = () => {
         setUsers(UsersMap)
     }
 
-return <div className="play-app">
-    <div className="play-title">play_100Main</div>
-    <div className="play-count">Num playes {users.length}</div>
-{gameStart && users.length > 0 && <button className="btn btn-start" onClick={Staet_Game}>Staet Game</button>}
-    <div className="play-layout" style={{ display: "flex" }}>
-        {/* הרשימה בצד */}
-        <div className="play-sidebar" style={{ width: "200px" }}>
-            {users.map((u) => <div className="sidebar-player" key={u.id}>{u.name} - {u.num}</div>)}
+    return <div className="play-app">
+        <div className="play-title">play_100Main</div>
+        <div className="play-count">Num playes {users.length}</div>
+        {gameStart && users.length > 0 && <button className="btn btn-start" onClick={Staet_Game}>Staet Game</button>}
+        {users.length > 0 && <button className="btn btn-start" onClick={() => { setUsers([]) }}>New Game</button>}
+        <div className="play-layout" style={{ display: "flex" }}>
+            {/* הרשימה בצד */}
+            <div className="play-sidebar" style={{ width: "200px" }}>
+                {users.map((u) => <div className="sidebar-player" key={u.id}>{u.name} - {u.num}</div>)}
 
-            <h2 className="wins-title">Wins!!!</h2>
-            {users.filter((u) => u.win)
-                  .sort((a, b) => a.place - b.place)
-                  .map((u) => <div className="wins-row" key={u.id}>מקום {u.place}: {u.name} ({u.count} צעדים)</div>)}
+                <h2 className="wins-title">Wins!!!</h2>
+                {users.filter((u) => u.win)
+                    .sort((a, b) => a.place - b.place)
+                    .map((u) => <div className="wins-row" key={u.id}>מקום {u.place}: {u.name} ({u.count} צעדים)</div>)}
+            </div>
+
+            {/* המשחק */}
+            <div className="play-board" style={{ flex: 1 }}>
+                <AddUsers CreateUsers={CreateUsers} />
+                {!gameStart && <MainGame users={users} apdateUser={apdateUser} />}        </div>
         </div>
-
-        {/* המשחק */}
-        <div className="play-board" style={{ flex: 1 }}>
-<AddUsers CreateUsers={CreateUsers} />
-{!gameStart && <MainGame users={users} apdateUser={apdateUser} />}        </div>
     </div>
-</div>
 }
 export default Play_100Main
