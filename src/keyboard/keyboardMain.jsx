@@ -12,7 +12,7 @@ const KeyboardMain = () => {
     const [arr, setArr] = useState(english)
     const [bold, setBold] = useState(false)
     const [line, setLine] = useState(false)
-    const [size, setSize] = useState("10px")
+    const [size, setSize] = useState("18px")
     const [shift, setShift] = useState(false)
     const [hebrew, setHebrew] = useState(false)
     const [symbol, setSymbol] = useState(false)
@@ -41,13 +41,13 @@ const KeyboardMain = () => {
                 (event) => { setColor(event.target.value) }} />
             <input className="keyboard-color-picker" type="color" value={backcolor} onChange={
                 (event) => { setBackcolor(event.target.value) }} />
-            <button className={`keyboard-btn ${hebrew ? "active" : ""}`} onClick={() => { const reverse = !hebrew; setHebrew(reverse); setArr(reverse ? Hebrew : english); setSymbol(false); setCap(false) }}>Hebrew</button>
-            <button className={`keyboard-btn ${symbol ? "active" : ""}`} onClick={() => { const reverse = !symbol; setSymbol(reverse); setArr(reverse ? Emoji : english); setHebrew(false); setCap(false) }}>symbol</button>
-            <button className={`keyboard-btn ${cap ? "active" : ""}`} onClick={() => { const reverse = !cap; setCap(reverse); setArr(reverse ? ENGLISH : english); setSymbol(false); setHebrew(false) }}>cap</button>
+            <button className={`keyboard-btn ${hebrew ? "active" : ""}`} onClick={() => { const reverse = !hebrew; setHebrew(reverse); setArr(reverse ? Hebrew : english); setSymbol(false); setCap(false); setShift(false) }}>Hebrew</button>
+            <button className={`keyboard-btn ${symbol ? "active" : ""}`} onClick={() => { const reverse = !symbol; setSymbol(reverse); setArr(reverse ? Emoji : english); setHebrew(false); setCap(false); setShift(false) }}>symbol</button>
+            <button className={`keyboard-btn ${cap ? "active" : ""}`} onClick={() => { const reverse = !cap; setCap(reverse); setArr(reverse ? ENGLISH : english); setSymbol(false); setHebrew(false); setShift(false) }}>cap</button>
             <button className="keyboard-btn" onClick={() => { setLetter(Letter.map((l) => ({ ...l, A: true, a: false }))) }}>A+</button>
             <button className="keyboard-btn" onClick={() => { setLetter(Letter.map((l) => ({ ...l, a: true, A: false }))) }}>A-</button>
-            <button className={`keyboard-btn ${shift ? "active" : ""}`} onClick={() => { setShift(true); setArr(arrShift) }}>shift</button>
-            <button className={`keyboard-btn ${shift ? "active" : ""}`} onClick={() => { setShift(true); setArr(arrShift) }}>shift</button>
+            <button className={`keyboard-btn ${shift ? "active" : ""}`} onClick={() => { setShift(true); setArr(arrShift); setHebrew(false); setCap(false) }}>shift</button>
+            <button className={`keyboard-btn ${shift ? "active" : ""}`} onClick={() => { setShift(true); setArr(arrShift); setHebrew(false); setCap(false) }}>shift</button>
             <button className={`keyboard-btn ${bold ? "active" : ""}`} onClick={() => { setBold(!bold) }}>B</button>
             <button className={`keyboard-btn ${line ? "active" : ""}`} onClick={() => { setLine(!line) }}>line</button>
             <select className="keyboard-select" onChange={(font) => { setFont(font.target.value) }}>
@@ -58,10 +58,10 @@ const KeyboardMain = () => {
                 <option value="Verdana">Verdana</option>
             </select>
             <select className="keyboard-select" onChange={(size) => { setSize(size.target.value) }}>
-                <option value="10px">10</option>
-                <option value="12px">12</option>
-                <option value="14px">14</option>
-                <option value="16px">16</option>
+                <option value="18px">18</option>
+                <option value="20px">20</option>
+                <option value="22px">22</option>
+                <option value="24px">24</option>
             </select>
             <button className="keyboard-btn" onClick={() => { setLetter([...Letter, { letter: " ", color, backcolor, font, bold, line, size }]) }}>space</button>
             <button className="keyboard-btn" onClick={() => { setLetter([...Letter, { letter: "\n", color, backcolor, font, bold, line, size }]) }}>enter</button>
